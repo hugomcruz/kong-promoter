@@ -1,0 +1,450 @@
+_format_version: '3.0'
+services:
+- port: 80
+  enabled: true
+  write_timeout: 60000
+  path: /
+  host: aaa-bigdata-api.prd-ms.svc.cluster.local
+  read_timeout: 60000
+  name: aaa-big-data-api
+  protocol: http
+  connect_timeout: 60000
+  tags:
+  - AAA
+  retries: 5
+  routes:
+  - preserve_host: false
+    methods:
+    - GET
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    strip_path: true
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-big-data-api-pipe-usage
+    paths:
+    - /fbb/v1/pipe-usage
+    request_buffering: true
+    hosts:
+    - api.cz.oss-apigw.vodafone.com
+    response_buffering: true
+    plugins:
+    - enabled: true
+      instance_name: aaa-big-data-api-usage-pipe-replace-uri
+      config:
+        add:
+          headers: []
+          body: []
+          querystring: []
+        replace:
+          body: []
+          querystring: []
+          uri: /usageManagement/v1/pipeUsage
+          headers: []
+        http_method: null
+        rename:
+          headers: []
+          body: []
+          querystring: []
+        remove:
+          headers: []
+          body: []
+          querystring: []
+        append:
+          headers: []
+          body: []
+          querystring: []
+      name: request-transformer
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      partials: []
+    - enabled: true
+      instance_name: aaa-big-data-api-pipe-usage-key-auth
+      config:
+        realm: null
+        principals:
+          enabled: false
+          error_on_miss: true
+          directory: default
+        identity_realms:
+        - scope: cp
+          region: null
+        anonymous: null
+        run_on_preflight: true
+        hide_credentials: true
+        key_in_query: false
+        key_in_header: true
+        key_names:
+        - Api-Key
+        key_in_body: false
+      name: key-auth
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      - ws
+      - wss
+      partials: []
+  - preserve_host: false
+    methods:
+    - GET
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    strip_path: true
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-big-data-api-usage
+    paths:
+    - /fbb/v1/usage
+    request_buffering: true
+    hosts:
+    - api.cz.oss-apigw.vodafone.com
+    response_buffering: true
+    plugins:
+    - enabled: true
+      instance_name: aaa-big-data-api-usage-key-auth
+      config:
+        realm: null
+        principals:
+          enabled: false
+          error_on_miss: true
+          directory: default
+        identity_realms:
+        - scope: cp
+          region: null
+        anonymous: null
+        run_on_preflight: true
+        hide_credentials: true
+        key_in_query: false
+        key_in_header: true
+        key_names:
+        - Api-Key
+        key_in_body: false
+      name: key-auth
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      - ws
+      - wss
+      partials: []
+    - enabled: true
+      instance_name: aaa-big-data-usage-replace-uri
+      config:
+        add:
+          headers: []
+          body: []
+          querystring: []
+        replace:
+          body: []
+          querystring: []
+          uri: /usageManagement/v1/usage
+          headers: []
+        http_method: null
+        rename:
+          headers: []
+          body: []
+          querystring: []
+        remove:
+          headers: []
+          body: []
+          querystring: []
+        append:
+          headers: []
+          body: []
+          querystring: []
+      name: request-transformer
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      partials: []
+  plugins:
+  - enabled: false
+    instance_name: aaa-bigdata-api-key-inject
+    config:
+      add:
+        headers:
+        - 'Api-Key: WZ0kawZDzgrDJLWEoCtRnPVIRkQTH1QOEKFLhVsbvrAX68ZEwl9bD0BvK815BV4MAgfmGaVTfx9LfYpCrqoYJIkvqVVs9aOCePaCig2T13dFybNtuH0jhAvFFZKMbriU'
+        body: []
+        querystring: []
+      replace:
+        body: []
+        querystring: []
+        uri: null
+        headers:
+        - 'Api-Key: WZ0kawZDzgrDJLWEoCtRnPVIRkQTH1QOEKFLhVsbvrAX68ZEwl9bD0BvK815BV4MAgfmGaVTfx9LfYpCrqoYJIkvqVVs9aOCePaCig2T13dFybNtuH0jhAvFFZKMbriU'
+      http_method: null
+      rename:
+        headers: []
+        body: []
+        querystring: []
+      remove:
+        headers: []
+        body: []
+        querystring: []
+      append:
+        headers: []
+        body: []
+        querystring: []
+    name: request-transformer
+    protocols:
+    - grpc
+    - grpcs
+    - http
+    - https
+    partials: []
+- port: 80
+  enabled: true
+  write_timeout: 60000
+  path: /
+  host: aaa-rest-api.prd-ms.svc.cluster.local
+  read_timeout: 60000
+  name: aaa-rest-api
+  protocol: http
+  connect_timeout: 60000
+  tags:
+  - AAA
+  retries: 5
+  routes:
+  - preserve_host: false
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    strip_path: true
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-rest-api-radius
+    paths:
+    - /fbb/v1/radius
+    request_buffering: true
+    hosts:
+    - api.cz.oss-apigw.vodafone.com
+    response_buffering: true
+    plugins:
+    - enabled: true
+      instance_name: acl-aaa-rest-api-radius
+      config:
+        allow:
+        - aaa
+        deny: null
+        hide_groups_header: true
+        include_consumer_groups: true
+        always_use_authenticated_groups: false
+        allow_when: null
+        deny_when: null
+      name: acl
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      partials: []
+    - enabled: true
+      instance_name: aaa-rest-api-basic-auth
+      config:
+        realm: service
+        principals:
+          enabled: false
+          error_on_miss: true
+          directory: default
+        anonymous: null
+        brute_force_protection:
+          strategy: 'off'
+          redis:
+            ssl_verify: true
+            port: 6379
+            timeout: 2000
+            host: null
+            password: null
+            database: 0
+            cloud_authentication: null
+            ssl: false
+            server_name: null
+            username: null
+        hide_credentials: true
+      name: basic-auth
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      - ws
+      - wss
+      partials: []
+    - enabled: false
+      instance_name: Rest_API_Replace_URI
+      config:
+        add:
+          headers: []
+          body: []
+          querystring: []
+        replace:
+          body: []
+          querystring: []
+          uri: /radius-api
+          headers: []
+        http_method: null
+        rename:
+          headers: []
+          body: []
+          querystring: []
+        remove:
+          headers: []
+          body: []
+          querystring: []
+        append:
+          headers: []
+          body: []
+          querystring: []
+      name: request-transformer
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      partials: []
+    - enabled: true
+      instance_name: aaa-rest-api-auth-error
+      config:
+        functions:
+        - "return function(status, body, headers)\n  if status == 401 then\n    body\
+          \ = '{\"status\":\"Error\",\"message\":\"Credentials rejected\"}'\n    headers[\"\
+          Content-Type\"] = \"application/json\"\n    headers[\"Content-Length\"]\
+          \ = nil\n  end\n  \n   if status == 403 then\n    body = '{\"status\":\"\
+          Error\",\"message\":\"You are not authorized to execute this service\"}'\n\
+          \    headers[\"Content-Type\"] = \"application/json\"\n    headers[\"Content-Length\"\
+          ] = nil\n  end\n\n  return status, body, headers\nend"
+        handle_unexpected: false
+        handle_unknown: false
+      name: exit-transformer
+      protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+      partials: []
+  plugins:
+  - enabled: true
+    instance_name: aaa-rest-api-basic-auth-inject
+    config:
+      add:
+        headers:
+        - 'Authorization: Basic aW50ZXJuYWw6aW50IzIwMjY='
+        body: []
+        querystring: []
+      replace:
+        body: []
+        querystring: []
+        uri: null
+        headers:
+        - 'Authorization: Basic aW50ZXJuYWw6aW50IzIwMjY='
+      http_method: null
+      rename:
+        headers: []
+        body: []
+        querystring: []
+      remove:
+        headers: []
+        body: []
+        querystring: []
+      append:
+        headers: []
+        body: []
+        querystring: []
+    name: request-transformer
+    protocols:
+    - grpc
+    - grpcs
+    - http
+    - https
+    partials: []
+- port: 443
+  enabled: true
+  write_timeout: 60000
+  path: /vci
+  host: api..vci.oss-apigw.vodafone.com
+  read_timeout: 60000
+  name: interconnect-cz-vci
+  protocol: https
+  connect_timeout: 60000
+  tags:
+  - GW<->GW
+  retries: 5
+  routes:
+  - preserve_host: false
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    strip_path: false
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-tibco-partner-service
+    paths:
+    - /aaa-tibco-vf-quadruple
+    - /fbb/v1/tibco-partner-service
+    request_buffering: true
+    hosts:
+    - api..cz.oss-apigw.vodafone.com
+    response_buffering: true
+  - preserve_host: false
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    - TIBCO
+    strip_path: false
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-tibco-vf-fbb
+    paths:
+    - /aaa-tibco-vf-fbb
+    request_buffering: true
+    response_buffering: true
+  - preserve_host: false
+    path_handling: v0
+    protocols:
+    - https
+    tags:
+    - AAA
+    - TIBCO
+    strip_path: false
+    https_redirect_status_code: 426
+    regex_priority: 0
+    name: aaa-tibco-vf-partner-connector
+    paths:
+    - /aaa-vf-tibco-partner-facade
+    request_buffering: true
+    response_buffering: true
+consumers:
+- username: oss-apigw-vci
+  custom_id: oss-apigw-vci
+  keyauth_credentials:
+  - key: W7WO6psvJHG3Ixr8dyUFU8wco6DQidgv
+  groups:
+  - name: oss-apigw
+- username: hcruz
+  custom_id: hcruz
+  basicauth_credentials:
+  - username: hcruz
+    password: 7c78d2e28c1e826ea49a8068f4f3cb341912f465e6f531ff5fa900a0cf20eec7
+consumer_groups:
+- name: oss-apigw
+_workspace: Czechia
